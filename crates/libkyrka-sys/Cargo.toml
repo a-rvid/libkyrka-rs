@@ -13,6 +13,8 @@ links = "libkyrka"
 edition = "2024"
 license = "ISC"
 
+exclude = ["libkyrka/dist-build", "libkyrka/examples", "libkyrka/tests", "libkyrka/mlkem1024/test-vectors"]
+
 [lints.rust]
 unsafe_code = "allow"
 dead_code = "allow"
