@@ -20,7 +20,29 @@ non_camel_case_types = "allow"
 non_upper_case_globals = "allow"
 
 [dependencies]
+libsodium-sys-stable = { version = "1.24.6", optional = true }
+mbedtls-sys-auto = { version = "2.28.15", optional = true }
 
 [build-dependencies]
-bindgen = "0.73"
-pkg-config = "0.3"
+bindgen = { version = "0.73", optional = true }
+cc = { version = "1.11.3", optional = true }
+pkg-config = { version = "0.3", optional = true }
+
+[features]
+default = ["build-from-source", "libsodium-vendored"]
+# Build libkyrka from the bundled source submodule (conflicts with installed)
+build-from-source = ["dep:cc"]
+# Vendor libsodium as cryptography backend from the crate `libsodium-sys-stable` when building
+libsodium-vendored = ["dep:libsodium-sys-stable", "build-from-source"]
+# take system libsodium to build as cryptography
+libsodium = ["build-from-source", "dep:pkg-config"]
+# use system mbedtls to build
+mbedtls = ["build-from-source", "dep:pkg-config"]
+# Vendor mbedtls as cryptography backend from the crate `mbedtls-sys-auto` when building
+mbedtls-vendored = ["build-from-source", "dep:mbedtls-sys-auto", "dep:libsodium-sys-stable"]
+# libkyrka already built under pkg-config (conflicts with build-from-source) (bindgen feature recommended)
+installed = ["dep:pkg-config"]
+# Generate bindings instead of using precreated binds
+bindgen = ["dep:bindgen"]
+libsodium-sys-stable = ["dep:libsodium-sys-stable"]
+mbedtls-sys-auto = ["dep:mbedtls-sys-auto"]

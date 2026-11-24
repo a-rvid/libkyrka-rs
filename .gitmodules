@@ -1,0 +1,3 @@
+[submodule "crates/libkyrka-sys/libkyrka"]
+	path = crates/libkyrka-sys/libkyrka
+	url = https://github.com/jorisvink/libkyrka
