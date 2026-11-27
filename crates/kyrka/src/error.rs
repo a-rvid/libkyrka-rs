@@ -15,7 +15,7 @@ pub enum KyrkaError {
     NulError(NulError),
     /// Invalid secret length.
     InvalidSecretLength(usize),
-    /// Invalid MTU size (max: `libkyrka_sys::KYRKA_PACKET_DATA_LEN`)
+    /// Invalid MTU size (max: `kyrka_sys::KYRKA_PACKET_DATA_LEN`)
     InvalidMtuSize(u16),
     /// Context has been erased due to an emergency erase operation.
     ErasedContext,
@@ -59,7 +59,7 @@ impl fmt::Display for KyrkaError {
             KyrkaError::InvalidMtuSize(mtu) => write!(
                 f,
                 "Invalid MTU size (maximum {}): {}",
-                libkyrka_sys::KYRKA_PACKET_DATA_LEN,
+                kyrka_sys::KYRKA_PACKET_DATA_LEN,
                 mtu
             ),
             KyrkaError::ErasedContext => write!(f, "Context has been erased."),
@@ -203,25 +203,25 @@ impl std::error::Error for KyrkaNativeError {}
 impl KyrkaNativeError {
     pub(crate) fn from_code(code: u32) -> Self {
         match code {
-            libkyrka_sys::KYRKA_ERROR_NONE => KyrkaNativeError::None,
-            libkyrka_sys::KYRKA_ERROR_SYSTEM => KyrkaNativeError::System,
-            libkyrka_sys::KYRKA_ERROR_PARAMETER => KyrkaNativeError::Parameter,
-            libkyrka_sys::KYRKA_ERROR_NO_CONTEXT => KyrkaNativeError::NoContext,
-            libkyrka_sys::KYRKA_ERROR_NO_CALLBACK => KyrkaNativeError::NoCallback,
-            libkyrka_sys::KYRKA_ERROR_FILE_ERROR => KyrkaNativeError::FileError,
-            libkyrka_sys::KYRKA_ERROR_INTERNAL => KyrkaNativeError::Internal,
-            libkyrka_sys::KYRKA_ERROR_INTEGRITY => KyrkaNativeError::Integrity,
-            libkyrka_sys::KYRKA_ERROR_NO_TX_KEY => KyrkaNativeError::NoTxKey,
-            libkyrka_sys::KYRKA_ERROR_NO_RX_KEY => KyrkaNativeError::NoRxKey,
-            libkyrka_sys::KYRKA_ERROR_NO_KEK => KyrkaNativeError::NoKek,
-            libkyrka_sys::KYRKA_ERROR_NO_SECRET => KyrkaNativeError::NoSecret,
-            libkyrka_sys::KYRKA_ERROR_NO_CONFIG => KyrkaNativeError::NoConfig,
-            libkyrka_sys::KYRKA_ERROR_CATHEDRAL_CONFIG => KyrkaNativeError::Cathedral,
-            libkyrka_sys::KYRKA_ERROR_PACKET_ERROR => KyrkaNativeError::PacketError,
-            libkyrka_sys::KYRKA_ERROR_NO_COSK => KyrkaNativeError::NoCosk,
-            libkyrka_sys::KYRKA_ERROR_TIMEOUT => KyrkaNativeError::Timeout,
-            libkyrka_sys::KYRKA_ERROR_SHROUD_NO_KEYS => KyrkaNativeError::ShroudNoKeys,
-            libkyrka_sys::KYRKA_ERROR_MTU_SIZE => KyrkaNativeError::MtuSize,
+            kyrka_sys::KYRKA_ERROR_NONE => KyrkaNativeError::None,
+            kyrka_sys::KYRKA_ERROR_SYSTEM => KyrkaNativeError::System,
+            kyrka_sys::KYRKA_ERROR_PARAMETER => KyrkaNativeError::Parameter,
+            kyrka_sys::KYRKA_ERROR_NO_CONTEXT => KyrkaNativeError::NoContext,
+            kyrka_sys::KYRKA_ERROR_NO_CALLBACK => KyrkaNativeError::NoCallback,
+            kyrka_sys::KYRKA_ERROR_FILE_ERROR => KyrkaNativeError::FileError,
+            kyrka_sys::KYRKA_ERROR_INTERNAL => KyrkaNativeError::Internal,
+            kyrka_sys::KYRKA_ERROR_INTEGRITY => KyrkaNativeError::Integrity,
+            kyrka_sys::KYRKA_ERROR_NO_TX_KEY => KyrkaNativeError::NoTxKey,
+            kyrka_sys::KYRKA_ERROR_NO_RX_KEY => KyrkaNativeError::NoRxKey,
+            kyrka_sys::KYRKA_ERROR_NO_KEK => KyrkaNativeError::NoKek,
+            kyrka_sys::KYRKA_ERROR_NO_SECRET => KyrkaNativeError::NoSecret,
+            kyrka_sys::KYRKA_ERROR_NO_CONFIG => KyrkaNativeError::NoConfig,
+            kyrka_sys::KYRKA_ERROR_CATHEDRAL_CONFIG => KyrkaNativeError::Cathedral,
+            kyrka_sys::KYRKA_ERROR_PACKET_ERROR => KyrkaNativeError::PacketError,
+            kyrka_sys::KYRKA_ERROR_NO_COSK => KyrkaNativeError::NoCosk,
+            kyrka_sys::KYRKA_ERROR_TIMEOUT => KyrkaNativeError::Timeout,
+            kyrka_sys::KYRKA_ERROR_SHROUD_NO_KEYS => KyrkaNativeError::ShroudNoKeys,
+            kyrka_sys::KYRKA_ERROR_MTU_SIZE => KyrkaNativeError::MtuSize,
             _ => KyrkaNativeError::Unknown(code),
         }
     }

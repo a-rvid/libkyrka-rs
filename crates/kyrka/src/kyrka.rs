@@ -10,7 +10,7 @@ use std::ptr::NonNull;
 
 /// A structure containing all data needed to run the application.
 pub struct Kyrka {
-    ctx: NonNull<libkyrka_sys::KYRKA>,
+    ctx: NonNull<kyrka_sys::KYRKA>,
     callback_state: Option<Box<CallbackState>>,
 }
 
@@ -72,7 +72,7 @@ impl KyrkaConfig {
         if self.mtu == 0 {
             return Err(KyrkaError::MtuRequired);
         }
-        if self.mtu >= libkyrka_sys::KYRKA_PACKET_DATA_LEN as u16 {
+        if self.mtu >= kyrka_sys::KYRKA_PACKET_DATA_LEN as u16 {
             return Err(KyrkaError::InvalidMtuSize(self.mtu));
         }
         Ok(self)
@@ -103,7 +103,7 @@ impl Kyrka {
         if crate::EMERGENCY_ERASED.load(std::sync::atomic::Ordering::SeqCst) {
             return Err(KyrkaError::ErasedContext);
         }
-        let ctx = unsafe { libkyrka_sys::kyrka_ctx_alloc(None, std::ptr::null_mut()) };
+        let ctx = unsafe { kyrka_sys::kyrka_ctx_alloc(None, std::ptr::null_mut()) };
         Ok(Kyrka {
             ctx: NonNull::new(ctx).ok_or_else(|| {
                 KyrkaError::AllocFailed("Failed to allocate KYRKA context".into())
@@ -115,7 +115,7 @@ impl Kyrka {
     /// Process pending events for a thread associated with this context. You must call this every event loop.
     pub fn event(&mut self) -> Result<(), KyrkaError> {
         self.ensure_active()?;
-        let ret = unsafe { libkyrka_sys::kyrka_key_manage(self.ctx.as_ptr()) };
+        let ret = unsafe { kyrka_sys::kyrka_key_manage(self.ctx.as_ptr()) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -127,7 +127,7 @@ impl Kyrka {
         if crate::EMERGENCY_ERASED.load(std::sync::atomic::Ordering::SeqCst) {
             return KyrkaError::ErasedContext;
         }
-        KyrkaNativeError::from_code(unsafe { libkyrka_sys::kyrka_last_error(self.ctx.as_ptr()) })
+        KyrkaNativeError::from_code(unsafe { kyrka_sys::kyrka_last_error(self.ctx.as_ptr()) })
             .into()
     }
 
@@ -137,7 +137,7 @@ impl Kyrka {
     /// IMPORTANT: Not implemented.
     pub fn peer_timeout(&mut self) -> Result<(), KyrkaError> {
         self.ensure_active()?;
-        let ret = unsafe { libkyrka_sys::kyrka_peer_timeout(self.ctx.as_ptr()) };
+        let ret = unsafe { kyrka_sys::kyrka_peer_timeout(self.ctx.as_ptr()) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -157,7 +157,7 @@ impl Kyrka {
     /// requires your packet to travel *through* the cathedrals.
     pub fn p2p_active(&mut self, active: bool) -> Result<(), KyrkaError> {
         self.ensure_active()?;
-        let ret = unsafe { libkyrka_sys::kyrka_p2p_active(self.ctx.as_ptr(), active as i32) };
+        let ret = unsafe { kyrka_sys::kyrka_p2p_active(self.ctx.as_ptr(), active as i32) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -170,7 +170,7 @@ impl Kyrka {
     pub fn device_kek_load(&mut self, kek: [u8; KYRKA_KEY_LENGTH]) -> Result<(), KyrkaError> {
         self.ensure_active()?;
         let ret = unsafe {
-            libkyrka_sys::kyrka_device_kek_load(
+            kyrka_sys::kyrka_device_kek_load(
                 self.ctx.as_ptr(),
                 kek.as_ptr() as *const c_void,
                 kek.len(),
@@ -191,7 +191,7 @@ impl Kyrka {
     ) -> Result<(), KyrkaError> {
         self.ensure_active()?;
         let ret = unsafe {
-            libkyrka_sys::kyrka_cathedral_cosk_load(
+            kyrka_sys::kyrka_cathedral_cosk_load(
                 self.ctx.as_ptr(),
                 key.as_ptr() as *const c_void,
                 key.len(),
@@ -216,7 +216,7 @@ impl Kyrka {
         let udata = (&mut **callback_state) as *mut CallbackState as *mut c_void;
         let mut ffi = config.to_ffi(udata)?;
         let ret =
-            unsafe { libkyrka_sys::kyrka_cathedral_config(self.ctx.as_ptr(), ffi.as_mut_ptr()) };
+            unsafe { kyrka_sys::kyrka_cathedral_config(self.ctx.as_ptr(), ffi.as_mut_ptr()) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -226,7 +226,7 @@ impl Kyrka {
     /// Enable shroud on a context, cannot be turned off once enabled.
     pub fn enable_shroud(&mut self) -> Result<(), KyrkaError> {
         self.ensure_active()?;
-        let ret = unsafe { libkyrka_sys::kyrka_shroud_enable(self.ctx.as_ptr()) };
+        let ret = unsafe { kyrka_sys::kyrka_shroud_enable(self.ctx.as_ptr()) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -238,7 +238,7 @@ impl Kyrka {
     /// This defines the largest packet size that can be transmitted over the tunnel.
     pub fn set_mtu(&mut self, mtu: u16) -> Result<(), KyrkaError> {
         self.ensure_active()?;
-        let ret = unsafe { libkyrka_sys::kyrka_mtu_size(self.ctx.as_ptr(), mtu) };
+        let ret = unsafe { kyrka_sys::kyrka_mtu_size(self.ctx.as_ptr(), mtu) };
         if ret != 0 {
             return Err(self.last_error());
         }
@@ -252,7 +252,7 @@ impl Kyrka {
     pub fn secret_load(&mut self, secret: [u8; 32]) -> Result<(), KyrkaError> {
         self.ensure_active()?;
         let ret = unsafe {
-            libkyrka_sys::kyrka_secret_load(
+            kyrka_sys::kyrka_secret_load(
                 self.ctx.as_ptr(),
                 secret.as_ptr() as *const c_void,
                 secret.len(),
@@ -272,7 +272,7 @@ impl Kyrka {
     pub fn cathedral_secret_load(&mut self, secret: [u8; 32]) -> Result<(), KyrkaError> {
         self.ensure_active()?;
         let ret = unsafe {
-            libkyrka_sys::kyrka_cathedral_secret_load(
+            kyrka_sys::kyrka_cathedral_secret_load(
                 self.ctx.as_ptr(),
                 secret.as_ptr() as *const c_void,
                 secret.len(),
@@ -316,7 +316,7 @@ impl Drop for Kyrka {
     /// Zeroizes and frees the `Kyrka` context.
     fn drop(&mut self) {
         if !crate::EMERGENCY_ERASED.load(std::sync::atomic::Ordering::SeqCst) {
-            unsafe { libkyrka_sys::kyrka_ctx_free(self.ctx.as_ptr()) }
+            unsafe { kyrka_sys::kyrka_ctx_free(self.ctx.as_ptr()) }
         }
     }
 }

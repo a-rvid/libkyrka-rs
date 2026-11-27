@@ -34,7 +34,7 @@ pub mod prelude;
 /// the revision it was compiled from.
 pub fn kyrka_version() -> String {
     unsafe {
-        CStr::from_ptr(libkyrka_sys::kyrka_version())
+        CStr::from_ptr(kyrka_sys::kyrka_version())
             .to_string_lossy()
             .into_owned()
     }
@@ -49,7 +49,7 @@ pub fn kyrka_version() -> String {
 /// going to exit or abort due to a panic.
 pub fn kyrka_emergency_erase() {
     EMERGENCY_ERASED.store(true, Ordering::SeqCst);
-    unsafe { libkyrka_sys::kyrka_emergency_erase() }
+    unsafe { kyrka_sys::kyrka_emergency_erase() }
 }
 
 #[cfg(test)]

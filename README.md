@@ -27,7 +27,7 @@ sudo make install
 
 (in project):
 ```bash
-cargo add libkyrka
+cargo add kyrka
 ```
 
 To compile you may need to add /usr/local/share to PKG_CONFIG_PATH:
@@ -42,4 +42,4 @@ export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH"
 
   Implements Serialize and Deserialize for some structs.
 
-[Documentation](https://docs.rs/libkyrka)
+[Documentation](https://docs.rs/kyrka)

@@ -1,0 +1,44 @@
+[package]
+version = "0.1.0"
+
+name = "kyrka"
+description = "Safe Rust bindings for the libkyrka C library created by jorisvink, which is a networking cryptography library."
+homepage = "https://sanctorum.se/"
+repository = "https://github.com/a-rvid/libkyrka-rs"
+categories = ["cryptography", "network-programming"]
+keywords = ["cryptography", "bindings"]
+documentation = "https://docs.rs/libkyrka"
+readme = "../../README.md"
+edition = "2024"
+license = "ISC"
+
+[lints.rust]
+unsafe_code = "allow"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"], optional = true }
+kyrka-sys = { version = "0.1", path = "../kyrka-sys", default-features = false }
+
+[features]
+default = ["kyrka-sys/default"]
+# Allows for serialization of data structures that might be used for configuration.
+serde = ["dep:serde"]
+# Makes configuration easier by adding for example Path entries to Config structures. Depends on serde feature
+config = ["serde"]
+
+# Build libkyrka from the bundled source submodule (conflicts with installed)
+build-from-source = ["kyrka-sys/build-from-source"]
+# Vendor libsodium as cryptography backend from the crate `libsodium-sys-stable` when building
+libsodium-vendored = ["kyrka-sys/libsodium-vendored"]
+# take system libsodium to build as cryptography
+libsodium = ["kyrka-sys/libsodium"]
+# use system mbedtls to build
+mbedtls = ["kyrka-sys/mbedtls"]
+# Vendor mbedtls as cryptography backend from the crate `mbedtls-sys-auto` when building
+mbedtls-vendored = ["kyrka-sys/mbedtls-vendored"]
+# libkyrka already built under pkg-config (conflicts with build-from-source) (bindgen feature recommended)
+installed = ["kyrka-sys/installed"]
+# Generate bindings instead of using precreated binds
+bindgen = ["kyrka-sys/bindgen"]
+libsodium-sys-stable = ["kyrka-sys/libsodium-sys-stable"]
+mbedtls-sys-auto = ["kyrka-sys/mbedtls-sys-auto"]

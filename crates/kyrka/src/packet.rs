@@ -31,7 +31,7 @@ impl CallbackState {
 }
 
 pub(crate) unsafe extern "C" fn send_trampoline(
-    packet: *mut libkyrka_sys::kyrka_packet,
+    packet: *mut kyrka_sys::kyrka_packet,
     magic: u64,
     udata: *mut std::ffi::c_void,
 ) {

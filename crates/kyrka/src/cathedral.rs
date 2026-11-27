@@ -45,14 +45,14 @@ pub struct CathedralConfig {
 }
 
 pub(crate) struct FfiCathedralCfg {
-    raw: libkyrka_sys::kyrka_cathedral_cfg,
+    raw: kyrka_sys::kyrka_cathedral_cfg,
     _kek: Option<CString>,
     _cosk: Option<CString>,
     _secret: Option<CString>,
 }
 
 impl FfiCathedralCfg {
-    pub(crate) fn as_mut_ptr(&mut self) -> *mut libkyrka_sys::kyrka_cathedral_cfg {
+    pub(crate) fn as_mut_ptr(&mut self) -> *mut kyrka_sys::kyrka_cathedral_cfg {
         &mut self.raw
     }
 }
@@ -110,7 +110,7 @@ impl CathedralConfig {
             .as_ref()
             .map(|path| CString::new(path.as_os_str().as_bytes()))
             .transpose()?;
-        let raw = libkyrka_sys::kyrka_cathedral_cfg {
+        let raw = kyrka_sys::kyrka_cathedral_cfg {
             kek: kek.as_ref().map_or(std::ptr::null(), |c| c.as_ptr()),
             cosk: cosk.as_ref().map_or(std::ptr::null(), |c| c.as_ptr()),
             secret: secret.as_ref().map_or(std::ptr::null(), |c| c.as_ptr()),
