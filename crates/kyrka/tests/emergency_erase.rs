@@ -1,4 +1,4 @@
-use libkyrka::{kyrka::KyrkaConfig, prelude::*};
+use kyrka::{kyrka::KyrkaConfig, prelude::*};
 
 #[test]
 fn context_works_until_emergency_erase() {

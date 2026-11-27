@@ -1,8 +1,8 @@
-use libkyrka::{cathedral::CathedralConfig, kyrka::KyrkaConfig, prelude::*};
+use kyrka::{cathedral::CathedralConfig, kyrka::KyrkaConfig, prelude::*};
 
 #[test]
 fn test_sys() {
-    let version = libkyrka::kyrka_version();
+    let version = kyrka::kyrka_version();
     assert!(!version.is_empty());
 }
 
