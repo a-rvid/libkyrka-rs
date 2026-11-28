@@ -1,18 +1,16 @@
-Raw FFI bindings for the jorisvink library. You are probably looking for the safe library, **[libkyrka](https://crates.io/crates/libkyrka)**.
+Raw FFI bindings for the jorisvink library. You are probably looking for the safe library, **[kyrka](https://crates.io/crates/kyrka)**.
 
-By default, this crate builds the `libkyrka` source in the
-`kyrka-sys/libkyrka` Git submodule with the `cc` crate. Initialize the
-submodule when cloning the repository (for example, with
-`git clone --recurse-submodules`). The default crypto backend is vendored
-libsodium.
+## Features
 
-To use an already installed native library instead, disable default features
-and enable `installed`:
+`kyrka-sys` supports two build modes and multiple crypto backends.
 
-```toml
-kyrka-sys = { version = "0.1", default-features = false, features = ["installed"] }
-```
+Feature flags:
 
-The installed library must be discoverable through `pkg-config`. The
-`bindgen` feature regenerates bindings from the selected native library's
-headers; without it, the crate uses its checked-in bindings.
+* `build-from-source`: Build libkyrka from source and link to it. Not compatible with `installed` feature.
+* `installed`: Source libkyrka from system.
+* `libsodium-vendored`: `build-from-source` with vendored libsodium (via `libsodium-sys-stable` crate).
+* `libsodium`: `build-from-source` with system libsodium found through `pkg-config`.
+* `mbedtls-vendored`: `build-from-source` with vendored mbedTLS (via `mbedtls-sys-auto` crate) and vendored libsodium.
+* `mbedtls`: `build-from-source` with system mbedTLS and system libsodium found through `pkg-config`.
+* `bindgen`: Generate bindings at build time instead of using the pre-generated `src/bindings.rs`.
+Default is `libsodium-vendored`
