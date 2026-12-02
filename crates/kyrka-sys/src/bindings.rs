@@ -39,10 +39,10 @@ pub const KYRKA_PACKET_DATA_LEN: u32 = 1500;
 pub const KYRKA_PACKET_MAX_LEN: u32 = 1628;
 pub const KYRKA_PACKET_SHROUD_CATHEDRAL: u32 = 1;
 pub const KYRKA_PACKET_SHROUD_PEER: u32 = 2;
-pub type __uint8_t = ::std::os::raw::c_uchar;
-pub type __uint16_t = ::std::os::raw::c_ushort;
-pub type __uint32_t = ::std::os::raw::c_uint;
-pub type __uint64_t = ::std::os::raw::c_ulong;
+pub type __uint8_t = ::core::ffi::c_uchar;
+pub type __uint16_t = ::core::ffi::c_ushort;
+pub type __uint32_t = ::core::ffi::c_uint;
+pub type __uint64_t = ::core::ffi::c_ulong;
 pub type u_int8_t = __uint8_t;
 pub type u_int16_t = __uint16_t;
 pub type u_int32_t = __uint32_t;
@@ -58,49 +58,49 @@ pub struct kyrka_event_keys_info {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event_keys_info"][::std::mem::size_of::<kyrka_event_keys_info>() - 24usize];
+    ["Size of kyrka_event_keys_info"][::core::mem::size_of::<kyrka_event_keys_info>() - 24usize];
     ["Alignment of kyrka_event_keys_info"]
-        [::std::mem::align_of::<kyrka_event_keys_info>() - 8usize];
+        [::core::mem::align_of::<kyrka_event_keys_info>() - 8usize];
     ["Offset of field: kyrka_event_keys_info::type_"]
-        [::std::mem::offset_of!(kyrka_event_keys_info, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_keys_info, type_) - 0usize];
     ["Offset of field: kyrka_event_keys_info::tx_spi"]
-        [::std::mem::offset_of!(kyrka_event_keys_info, tx_spi) - 4usize];
+        [::core::mem::offset_of!(kyrka_event_keys_info, tx_spi) - 4usize];
     ["Offset of field: kyrka_event_keys_info::rx_spi"]
-        [::std::mem::offset_of!(kyrka_event_keys_info, rx_spi) - 8usize];
+        [::core::mem::offset_of!(kyrka_event_keys_info, rx_spi) - 8usize];
     ["Offset of field: kyrka_event_keys_info::peer_id"]
-        [::std::mem::offset_of!(kyrka_event_keys_info, peer_id) - 16usize];
+        [::core::mem::offset_of!(kyrka_event_keys_info, peer_id) - 16usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct kyrka_event_logmsg {
     pub type_: u_int32_t,
-    pub log: *const ::std::os::raw::c_char,
+    pub log: *const ::core::ffi::c_char,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event_logmsg"][::std::mem::size_of::<kyrka_event_logmsg>() - 16usize];
-    ["Alignment of kyrka_event_logmsg"][::std::mem::align_of::<kyrka_event_logmsg>() - 8usize];
+    ["Size of kyrka_event_logmsg"][::core::mem::size_of::<kyrka_event_logmsg>() - 16usize];
+    ["Alignment of kyrka_event_logmsg"][::core::mem::align_of::<kyrka_event_logmsg>() - 8usize];
     ["Offset of field: kyrka_event_logmsg::type_"]
-        [::std::mem::offset_of!(kyrka_event_logmsg, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_logmsg, type_) - 0usize];
     ["Offset of field: kyrka_event_logmsg::log"]
-        [::std::mem::offset_of!(kyrka_event_logmsg, log) - 8usize];
+        [::core::mem::offset_of!(kyrka_event_logmsg, log) - 8usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct kyrka_event_exchange_info {
     pub type_: u_int32_t,
-    pub reason: *const ::std::os::raw::c_char,
+    pub reason: *const ::core::ffi::c_char,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
     ["Size of kyrka_event_exchange_info"]
-        [::std::mem::size_of::<kyrka_event_exchange_info>() - 16usize];
+        [::core::mem::size_of::<kyrka_event_exchange_info>() - 16usize];
     ["Alignment of kyrka_event_exchange_info"]
-        [::std::mem::align_of::<kyrka_event_exchange_info>() - 8usize];
+        [::core::mem::align_of::<kyrka_event_exchange_info>() - 8usize];
     ["Offset of field: kyrka_event_exchange_info::type_"]
-        [::std::mem::offset_of!(kyrka_event_exchange_info, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_exchange_info, type_) - 0usize];
     ["Offset of field: kyrka_event_exchange_info::reason"]
-        [::std::mem::offset_of!(kyrka_event_exchange_info, reason) - 8usize];
+        [::core::mem::offset_of!(kyrka_event_exchange_info, reason) - 8usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -112,16 +112,16 @@ pub struct kyrka_event_peer {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event_peer"][::std::mem::size_of::<kyrka_event_peer>() - 16usize];
-    ["Alignment of kyrka_event_peer"][::std::mem::align_of::<kyrka_event_peer>() - 4usize];
+    ["Size of kyrka_event_peer"][::core::mem::size_of::<kyrka_event_peer>() - 16usize];
+    ["Alignment of kyrka_event_peer"][::core::mem::align_of::<kyrka_event_peer>() - 4usize];
     ["Offset of field: kyrka_event_peer::type_"]
-        [::std::mem::offset_of!(kyrka_event_peer, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_peer, type_) - 0usize];
     ["Offset of field: kyrka_event_peer::ip"]
-        [::std::mem::offset_of!(kyrka_event_peer, ip) - 4usize];
+        [::core::mem::offset_of!(kyrka_event_peer, ip) - 4usize];
     ["Offset of field: kyrka_event_peer::port"]
-        [::std::mem::offset_of!(kyrka_event_peer, port) - 8usize];
+        [::core::mem::offset_of!(kyrka_event_peer, port) - 8usize];
     ["Offset of field: kyrka_event_peer::flags"]
-        [::std::mem::offset_of!(kyrka_event_peer, flags) - 12usize];
+        [::core::mem::offset_of!(kyrka_event_peer, flags) - 12usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -131,12 +131,12 @@ pub struct kyrka_event_ambry {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event_ambry"][::std::mem::size_of::<kyrka_event_ambry>() - 8usize];
-    ["Alignment of kyrka_event_ambry"][::std::mem::align_of::<kyrka_event_ambry>() - 4usize];
+    ["Size of kyrka_event_ambry"][::core::mem::size_of::<kyrka_event_ambry>() - 8usize];
+    ["Alignment of kyrka_event_ambry"][::core::mem::align_of::<kyrka_event_ambry>() - 4usize];
     ["Offset of field: kyrka_event_ambry::type_"]
-        [::std::mem::offset_of!(kyrka_event_ambry, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_ambry, type_) - 0usize];
     ["Offset of field: kyrka_event_ambry::generation"]
-        [::std::mem::offset_of!(kyrka_event_ambry, generation) - 4usize];
+        [::core::mem::offset_of!(kyrka_event_ambry, generation) - 4usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -146,12 +146,12 @@ pub struct kyrka_event_liturgy {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event_liturgy"][::std::mem::size_of::<kyrka_event_liturgy>() - 260usize];
-    ["Alignment of kyrka_event_liturgy"][::std::mem::align_of::<kyrka_event_liturgy>() - 4usize];
+    ["Size of kyrka_event_liturgy"][::core::mem::size_of::<kyrka_event_liturgy>() - 260usize];
+    ["Alignment of kyrka_event_liturgy"][::core::mem::align_of::<kyrka_event_liturgy>() - 4usize];
     ["Offset of field: kyrka_event_liturgy::type_"]
-        [::std::mem::offset_of!(kyrka_event_liturgy, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_liturgy, type_) - 0usize];
     ["Offset of field: kyrka_event_liturgy::peers"]
-        [::std::mem::offset_of!(kyrka_event_liturgy, peers) - 4usize];
+        [::core::mem::offset_of!(kyrka_event_liturgy, peers) - 4usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -163,15 +163,15 @@ pub struct kyrka_event_remembrance {
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
     ["Size of kyrka_event_remembrance"]
-        [::std::mem::size_of::<kyrka_event_remembrance>() - 260usize];
+        [::core::mem::size_of::<kyrka_event_remembrance>() - 260usize];
     ["Alignment of kyrka_event_remembrance"]
-        [::std::mem::align_of::<kyrka_event_remembrance>() - 4usize];
+        [::core::mem::align_of::<kyrka_event_remembrance>() - 4usize];
     ["Offset of field: kyrka_event_remembrance::type_"]
-        [::std::mem::offset_of!(kyrka_event_remembrance, type_) - 0usize];
+        [::core::mem::offset_of!(kyrka_event_remembrance, type_) - 0usize];
     ["Offset of field: kyrka_event_remembrance::ips"]
-        [::std::mem::offset_of!(kyrka_event_remembrance, ips) - 4usize];
+        [::core::mem::offset_of!(kyrka_event_remembrance, ips) - 4usize];
     ["Offset of field: kyrka_event_remembrance::ports"]
-        [::std::mem::offset_of!(kyrka_event_remembrance, ports) - 132usize];
+        [::core::mem::offset_of!(kyrka_event_remembrance, ports) - 132usize];
 };
 #[repr(C)]
 #[derive(Copy, Clone)]
@@ -187,19 +187,19 @@ pub union kyrka_event {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_event"][::std::mem::size_of::<kyrka_event>() - 264usize];
-    ["Alignment of kyrka_event"][::std::mem::align_of::<kyrka_event>() - 8usize];
-    ["Offset of field: kyrka_event::type_"][::std::mem::offset_of!(kyrka_event, type_) - 0usize];
-    ["Offset of field: kyrka_event::keys"][::std::mem::offset_of!(kyrka_event, keys) - 0usize];
-    ["Offset of field: kyrka_event::peer"][::std::mem::offset_of!(kyrka_event, peer) - 0usize];
-    ["Offset of field: kyrka_event::ambry"][::std::mem::offset_of!(kyrka_event, ambry) - 0usize];
-    ["Offset of field: kyrka_event::logmsg"][::std::mem::offset_of!(kyrka_event, logmsg) - 0usize];
+    ["Size of kyrka_event"][::core::mem::size_of::<kyrka_event>() - 264usize];
+    ["Alignment of kyrka_event"][::core::mem::align_of::<kyrka_event>() - 8usize];
+    ["Offset of field: kyrka_event::type_"][::core::mem::offset_of!(kyrka_event, type_) - 0usize];
+    ["Offset of field: kyrka_event::keys"][::core::mem::offset_of!(kyrka_event, keys) - 0usize];
+    ["Offset of field: kyrka_event::peer"][::core::mem::offset_of!(kyrka_event, peer) - 0usize];
+    ["Offset of field: kyrka_event::ambry"][::core::mem::offset_of!(kyrka_event, ambry) - 0usize];
+    ["Offset of field: kyrka_event::logmsg"][::core::mem::offset_of!(kyrka_event, logmsg) - 0usize];
     ["Offset of field: kyrka_event::liturgy"]
-        [::std::mem::offset_of!(kyrka_event, liturgy) - 0usize];
+        [::core::mem::offset_of!(kyrka_event, liturgy) - 0usize];
     ["Offset of field: kyrka_event::exchange"]
-        [::std::mem::offset_of!(kyrka_event, exchange) - 0usize];
+        [::core::mem::offset_of!(kyrka_event, exchange) - 0usize];
     ["Offset of field: kyrka_event::remembrance"]
-        [::std::mem::offset_of!(kyrka_event, remembrance) - 0usize];
+        [::core::mem::offset_of!(kyrka_event, remembrance) - 0usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -210,67 +210,67 @@ pub struct kyrka_packet {
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_packet"][::std::mem::size_of::<kyrka_packet>() - 1640usize];
-    ["Alignment of kyrka_packet"][::std::mem::align_of::<kyrka_packet>() - 8usize];
+    ["Size of kyrka_packet"][::core::mem::size_of::<kyrka_packet>() - 1640usize];
+    ["Alignment of kyrka_packet"][::core::mem::align_of::<kyrka_packet>() - 8usize];
     ["Offset of field: kyrka_packet::length"]
-        [::std::mem::offset_of!(kyrka_packet, length) - 0usize];
+        [::core::mem::offset_of!(kyrka_packet, length) - 0usize];
     ["Offset of field: kyrka_packet::shroud"]
-        [::std::mem::offset_of!(kyrka_packet, shroud) - 8usize];
-    ["Offset of field: kyrka_packet::data"][::std::mem::offset_of!(kyrka_packet, data) - 12usize];
+        [::core::mem::offset_of!(kyrka_packet, shroud) - 8usize];
+    ["Offset of field: kyrka_packet::data"][::core::mem::offset_of!(kyrka_packet, data) - 12usize];
 };
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct kyrka_cathedral_cfg {
-    pub udata: *mut ::std::os::raw::c_void,
-    pub kek: *const ::std::os::raw::c_char,
-    pub cosk: *const ::std::os::raw::c_char,
-    pub secret: *const ::std::os::raw::c_char,
+    pub udata: *mut ::core::ffi::c_void,
+    pub kek: *const ::core::ffi::c_char,
+    pub cosk: *const ::core::ffi::c_char,
+    pub secret: *const ::core::ffi::c_char,
     pub flock_src: u_int64_t,
     pub flock_dst: u_int64_t,
     pub hops: u_int8_t,
     pub group: u_int16_t,
     pub tunnel: u_int16_t,
     pub identity: u_int32_t,
-    pub hidden: ::std::os::raw::c_int,
-    pub remembrance: ::std::os::raw::c_int,
-    pub send: ::std::option::Option<
+    pub hidden: ::core::ffi::c_int,
+    pub remembrance: ::core::ffi::c_int,
+    pub send: ::core::option::Option<
         unsafe extern "C" fn(
             arg1: *mut kyrka_packet,
             arg2: u_int64_t,
-            arg3: *mut ::std::os::raw::c_void,
+            arg3: *mut ::core::ffi::c_void,
         ),
     >,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of kyrka_cathedral_cfg"][::std::mem::size_of::<kyrka_cathedral_cfg>() - 80usize];
-    ["Alignment of kyrka_cathedral_cfg"][::std::mem::align_of::<kyrka_cathedral_cfg>() - 8usize];
+    ["Size of kyrka_cathedral_cfg"][::core::mem::size_of::<kyrka_cathedral_cfg>() - 80usize];
+    ["Alignment of kyrka_cathedral_cfg"][::core::mem::align_of::<kyrka_cathedral_cfg>() - 8usize];
     ["Offset of field: kyrka_cathedral_cfg::udata"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, udata) - 0usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, udata) - 0usize];
     ["Offset of field: kyrka_cathedral_cfg::kek"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, kek) - 8usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, kek) - 8usize];
     ["Offset of field: kyrka_cathedral_cfg::cosk"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, cosk) - 16usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, cosk) - 16usize];
     ["Offset of field: kyrka_cathedral_cfg::secret"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, secret) - 24usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, secret) - 24usize];
     ["Offset of field: kyrka_cathedral_cfg::flock_src"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, flock_src) - 32usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, flock_src) - 32usize];
     ["Offset of field: kyrka_cathedral_cfg::flock_dst"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, flock_dst) - 40usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, flock_dst) - 40usize];
     ["Offset of field: kyrka_cathedral_cfg::hops"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, hops) - 48usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, hops) - 48usize];
     ["Offset of field: kyrka_cathedral_cfg::group"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, group) - 50usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, group) - 50usize];
     ["Offset of field: kyrka_cathedral_cfg::tunnel"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, tunnel) - 52usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, tunnel) - 52usize];
     ["Offset of field: kyrka_cathedral_cfg::identity"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, identity) - 56usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, identity) - 56usize];
     ["Offset of field: kyrka_cathedral_cfg::hidden"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, hidden) - 60usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, hidden) - 60usize];
     ["Offset of field: kyrka_cathedral_cfg::remembrance"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, remembrance) - 64usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, remembrance) - 64usize];
     ["Offset of field: kyrka_cathedral_cfg::send"]
-        [::std::mem::offset_of!(kyrka_cathedral_cfg, send) - 72usize];
+        [::core::mem::offset_of!(kyrka_cathedral_cfg, send) - 72usize];
 };
 #[repr(C)]
 #[derive(Debug)]
@@ -279,7 +279,7 @@ pub struct kyrka {
 }
 pub type KYRKA = kyrka;
 unsafe extern "C" {
-    pub fn kyrka_version() -> *const ::std::os::raw::c_char;
+    pub fn kyrka_version() -> *const ::core::ffi::c_char;
 }
 unsafe extern "C" {
     pub fn kyrka_last_error(arg1: *mut KYRKA) -> u_int32_t;
@@ -288,174 +288,170 @@ unsafe extern "C" {
     pub fn kyrka_ctx_free(arg1: *mut KYRKA);
 }
 unsafe extern "C" {
-    pub fn kyrka_peer_timeout(arg1: *mut KYRKA) -> ::std::os::raw::c_int;
+    pub fn kyrka_peer_timeout(arg1: *mut KYRKA) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_emergency_erase();
 }
 unsafe extern "C" {
-    pub fn kyrka_shroud_enable(arg1: *mut KYRKA) -> ::std::os::raw::c_int;
+    pub fn kyrka_shroud_enable(arg1: *mut KYRKA) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_p2p_active(arg1: *mut KYRKA, arg2: ::std::os::raw::c_int)
-    -> ::std::os::raw::c_int;
+    pub fn kyrka_p2p_active(arg1: *mut KYRKA, arg2: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_ctx_alloc(
-        event: ::std::option::Option<
+        event: ::core::option::Option<
             unsafe extern "C" fn(
                 arg1: *mut KYRKA,
                 arg2: *mut kyrka_event,
-                arg3: *mut ::std::os::raw::c_void,
+                arg3: *mut ::core::ffi::c_void,
             ),
         >,
-        arg1: *mut ::std::os::raw::c_void,
+        arg1: *mut ::core::ffi::c_void,
     ) -> *mut KYRKA;
 }
 unsafe extern "C" {
     pub fn kyrka_fatal_callback(
-        arg1: ::std::option::Option<
-            unsafe extern "C" fn(arg1: *const ::std::os::raw::c_char, arg2: *mut __va_list_tag),
+        arg1: ::core::option::Option<
+            unsafe extern "C" fn(arg1: *const ::core::ffi::c_char, arg2: *mut __va_list_tag),
         >,
     );
 }
 unsafe extern "C" {
-    pub fn kyrka_key_manage(arg1: *mut KYRKA) -> ::std::os::raw::c_int;
+    pub fn kyrka_key_manage(arg1: *mut KYRKA) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_mtu_size(arg1: *mut KYRKA, arg2: u_int16_t) -> ::std::os::raw::c_int;
+    pub fn kyrka_mtu_size(arg1: *mut KYRKA, arg2: u_int16_t) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_secret_load_path(
         arg1: *mut KYRKA,
-        arg2: *const ::std::os::raw::c_char,
-    ) -> ::std::os::raw::c_int;
+        arg2: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_secret_load(
         arg1: *mut KYRKA,
-        arg2: *const ::std::os::raw::c_void,
+        arg2: *const ::core::ffi::c_void,
         arg3: usize,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_device_kek_load(
         arg1: *mut KYRKA,
-        arg2: *const ::std::os::raw::c_void,
+        arg2: *const ::core::ffi::c_void,
         arg3: usize,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_cathedral_cosk_load(
         arg1: *mut KYRKA,
-        arg2: *const ::std::os::raw::c_void,
+        arg2: *const ::core::ffi::c_void,
         arg3: usize,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_cathedral_secret_load(
         arg1: *mut KYRKA,
-        arg2: *const ::std::os::raw::c_void,
+        arg2: *const ::core::ffi::c_void,
         arg3: usize,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_heaven_ifc(
         arg1: *mut KYRKA,
-        cb: ::std::option::Option<
+        cb: ::core::option::Option<
             unsafe extern "C" fn(
                 arg1: *mut kyrka_packet,
                 arg2: u_int64_t,
-                arg3: *mut ::std::os::raw::c_void,
+                arg3: *mut ::core::ffi::c_void,
             ),
         >,
-        arg2: *mut ::std::os::raw::c_void,
-    ) -> ::std::os::raw::c_int;
+        arg2: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_heaven_input(arg1: *mut KYRKA, arg2: *mut kyrka_packet) -> ::std::os::raw::c_int;
+    pub fn kyrka_heaven_input(arg1: *mut KYRKA, arg2: *mut kyrka_packet) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_purgatory_ifc(
         arg1: *mut KYRKA,
-        cb: ::std::option::Option<
+        cb: ::core::option::Option<
             unsafe extern "C" fn(
                 arg1: *mut kyrka_packet,
                 arg2: u_int64_t,
-                arg3: *mut ::std::os::raw::c_void,
+                arg3: *mut ::core::ffi::c_void,
             ),
         >,
-        arg2: *mut ::std::os::raw::c_void,
-    ) -> ::std::os::raw::c_int;
+        arg2: *mut ::core::ffi::c_void,
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_purgatory_input(
-        arg1: *mut KYRKA,
-        arg2: *mut kyrka_packet,
-    ) -> ::std::os::raw::c_int;
+    pub fn kyrka_purgatory_input(arg1: *mut KYRKA, arg2: *mut kyrka_packet) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_cathedral_notify(arg1: *mut KYRKA) -> ::std::os::raw::c_int;
+    pub fn kyrka_cathedral_notify(arg1: *mut KYRKA) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_cathedral_nat_detection(arg1: *mut KYRKA) -> ::std::os::raw::c_int;
+    pub fn kyrka_cathedral_nat_detection(arg1: *mut KYRKA) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_cathedral_liturgy(
         arg1: *mut KYRKA,
         arg2: *mut u_int8_t,
         arg3: usize,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
     pub fn kyrka_cathedral_config(
         arg1: *mut KYRKA,
         arg2: *mut kyrka_cathedral_cfg,
-    ) -> ::std::os::raw::c_int;
+    ) -> ::core::ffi::c_int;
 }
 unsafe extern "C" {
-    pub fn kyrka_packet_data(arg1: *mut kyrka_packet) -> *mut ::std::os::raw::c_void;
+    pub fn kyrka_packet_data(arg1: *mut kyrka_packet) -> *mut ::core::ffi::c_void;
 }
 unsafe extern "C" {
     pub fn kyrka_packet_recvbuf(
         arg1: *mut kyrka,
         arg2: *mut kyrka_packet,
         arg3: *mut usize,
-    ) -> *mut ::std::os::raw::c_void;
+    ) -> *mut ::core::ffi::c_void;
 }
 unsafe extern "C" {
     pub fn kyrka_packet_sendbuf(
         arg1: *mut kyrka,
         arg2: *mut kyrka_packet,
         arg3: *mut usize,
-    ) -> *mut ::std::os::raw::c_void;
+    ) -> *mut ::core::ffi::c_void;
 }
 unsafe extern "C" {
     pub fn kyrka_packet_databuf(
         arg1: *mut kyrka,
         arg2: *mut kyrka_packet,
         arg3: *mut usize,
-    ) -> *mut ::std::os::raw::c_void;
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type __builtin_va_list = [__va_list_tag; 1usize];
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct __va_list_tag {
-    pub gp_offset: ::std::os::raw::c_uint,
-    pub fp_offset: ::std::os::raw::c_uint,
-    pub overflow_arg_area: *mut ::std::os::raw::c_void,
-    pub reg_save_area: *mut ::std::os::raw::c_void,
+    pub gp_offset: ::core::ffi::c_uint,
+    pub fp_offset: ::core::ffi::c_uint,
+    pub overflow_arg_area: *mut ::core::ffi::c_void,
+    pub reg_save_area: *mut ::core::ffi::c_void,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of __va_list_tag"][::std::mem::size_of::<__va_list_tag>() - 24usize];
-    ["Alignment of __va_list_tag"][::std::mem::align_of::<__va_list_tag>() - 8usize];
+    ["Size of __va_list_tag"][::core::mem::size_of::<__va_list_tag>() - 24usize];
+    ["Alignment of __va_list_tag"][::core::mem::align_of::<__va_list_tag>() - 8usize];
     ["Offset of field: __va_list_tag::gp_offset"]
-        [::std::mem::offset_of!(__va_list_tag, gp_offset) - 0usize];
+        [::core::mem::offset_of!(__va_list_tag, gp_offset) - 0usize];
     ["Offset of field: __va_list_tag::fp_offset"]
-        [::std::mem::offset_of!(__va_list_tag, fp_offset) - 4usize];
+        [::core::mem::offset_of!(__va_list_tag, fp_offset) - 4usize];
     ["Offset of field: __va_list_tag::overflow_arg_area"]
-        [::std::mem::offset_of!(__va_list_tag, overflow_arg_area) - 8usize];
+        [::core::mem::offset_of!(__va_list_tag, overflow_arg_area) - 8usize];
     ["Offset of field: __va_list_tag::reg_save_area"]
-        [::std::mem::offset_of!(__va_list_tag, reg_save_area) - 16usize];
+        [::core::mem::offset_of!(__va_list_tag, reg_save_area) - 16usize];
 };

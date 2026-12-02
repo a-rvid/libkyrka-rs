@@ -1,15 +1,20 @@
-#[cfg(feature = "bindgen")]
+#![no_std]
+
+#[cfg(any(feature = "bindgen", target_os = "windows"))]
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 
-#[cfg(not(feature = "bindgen"))]
+#[cfg(not(any(feature = "bindgen", target_os = "windows")))]
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/bindings.rs"));
 
 #[cfg(test)]
 mod tests {
+    #[cfg(target_os = "windows")]
+    const _: () = assert!(core::mem::size_of::<crate::u_int64_t>() == 8);
+
     #[test]
     fn version() {
-        let version: *const std::os::raw::c_char = unsafe { crate::kyrka_version() };
-        let version_str = unsafe { std::ffi::CStr::from_ptr(version) }
+        let version: *const core::ffi::c_char = unsafe { crate::kyrka_version() };
+        let version_str = unsafe { core::ffi::CStr::from_ptr(version) }
             .to_str()
             .expect("Failed to convert kyrka_version to &str");
         assert!(

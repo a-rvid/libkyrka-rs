@@ -30,7 +30,7 @@ libsodium-sys-stable = { version = "1.24.6", optional = true }
 mbedtls-sys-auto = { version = "2.28.15", optional = true }
 
 [build-dependencies]
-bindgen = { version = "0.73", optional = true }
+bindgen = "0.73"
 cc = { version = "1.11.3", optional = true }
 pkg-config = { version = "0.3", optional = true }
 
@@ -49,6 +49,6 @@ mbedtls-vendored = ["build-from-source", "dep:mbedtls-sys-auto", "dep:libsodium-
 # libkyrka already built under pkg-config (conflicts with build-from-source) (bindgen feature recommended)
 installed = ["dep:pkg-config"]
 # Generate bindings instead of using precreated binds
-bindgen = ["dep:bindgen"]
+bindgen = []
 libsodium-sys-stable = ["dep:libsodium-sys-stable"]
 mbedtls-sys-auto = ["dep:mbedtls-sys-auto"]

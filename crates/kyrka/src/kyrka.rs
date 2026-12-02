@@ -113,7 +113,9 @@ impl Kyrka {
     }
 
     /// Process pending events for a thread associated with this context. You must call this every event loop.
-    pub fn event(&mut self) -> Result<(), KyrkaError> {
+    /// 
+    /// Requires a purgatory callback to be set.
+    pub fn tick(&mut self) -> Result<(), KyrkaError> {
         self.ensure_active()?;
         let ret = unsafe { kyrka_sys::kyrka_key_manage(self.ctx.as_ptr()) };
         if ret != 0 {
@@ -121,6 +123,12 @@ impl Kyrka {
         }
         Ok(())
     }
+
+    // /// Sets the "virtual interface" for the purgatory side to the provided callback.
+    // /// 
+    // /// This callback is called when encrypted data needs to be sent and thus
+    // /// the data passed to this callback is ciphertext.
+    // pub fn 
 
     /// Obtain the last error that in the KYRKA context.
     pub fn last_error(&mut self) -> KyrkaError {
